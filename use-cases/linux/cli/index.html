@@ -98,6 +98,7 @@
 <li><a class="reference internal" href="#">Use case: Configure a device with the CLI only</a><ul>
 <li><a class="reference internal" href="#goal">Goal</a></li>
 <li><a class="reference internal" href="#what-you-need">What you need</a></li>
+<li><a class="reference internal" href="#walkthrough-video">Walkthrough video</a></li>
 <li><a class="reference internal" href="#steps">Steps</a><ul>
 <li><a class="reference internal" href="#step-1-wire-the-click">Step 1: Wire the Click</a></li>
 <li><a class="reference internal" href="#step-2-set-up-the-project">Step 2: Set up the project</a></li>
@@ -327,12 +328,22 @@ Here the host shares its connection over that cable, and the Pi gets
 (<code class="docutils literal notranslate"><span class="pre">iio_info</span></code>) to read the part</p></td>
 </tr>
 <tr class="row-odd"><td><p>Software versions</p></td>
-<td><p>Analog Attach 0.2.0; the ADI Linux tree (<code class="docutils literal notranslate"><span class="pre">analogdevicesinc/linux</span></code>,
+<td><p>Analog Attach 0.2.0-ga; the ADI Linux tree (<code class="docutils literal notranslate"><span class="pre">analogdevicesinc/linux</span></code>,
 its Raspberry Pi branch) in <code class="docutils literal notranslate"><span class="pre">~/linux</span></code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
+</section>
+<section id="walkthrough-video">
+<h2>Walkthrough video<a class="headerlink" href="#walkthrough-video" title="Link to this heading"></a></h2>
+<div class="embed-video"><video class="only-screen" controls="controls"><source src="https://github.com/analogdevicesinc/analog-attach/raw/doc_resources/resources/aa-v0.2.0-ga-rpi4-adxl345-cli.mp4" type="video/mp4"></source></video><div class="only-screen"><p><a class="icon link reference external" href="https://github.com/analogdevicesinc/analog-attach/raw/doc_resources/resources/aa-v0.2.0-ga-rpi4-adxl345-cli.mp4" target="_blank">Accel Click (ADXL345) on a Raspberry Pi 4, from the terminal only</a></p>
+</div><div class="admonition video only-print"><div><p class="admonition-title">Video</p>
+</div><p><a class="icon link reference external" href="https://github.com/analogdevicesinc/analog-attach/raw/doc_resources/resources/aa-v0.2.0-ga-rpi4-adxl345-cli.mp4" target="_blank">Accel Click (ADXL345) on a Raspberry Pi 4, from the terminal only</a></p>
+</div></div><p>The video uses a mikroBUS shield on the Pi, wired to the same pins as the table
+above, and the guided setup (<code class="docutils literal notranslate"><span class="pre">analog-attach</span></code> with no arguments) in place of
+the <code class="docutils literal notranslate"><span class="pre">config</span></code> commands of step 2. Its <code class="docutils literal notranslate"><span class="pre">interrupts</span></code> is GPIO 17; with this
+wiring the interrupt is GPIO 27, as in step 4.</p>
 </section>
 <section id="steps">
 <h2>Steps<a class="headerlink" href="#steps" title="Link to this heading"></a></h2>
@@ -392,14 +403,18 @@ GPIO 2 and 3, and <code class="docutils literal notranslate"><span class="pre">i
 <section id="step-4-add-the-adxl345-and-set-its-interrupt">
 <h3>Step 4: Add the ADXL345 and set its interrupt<a class="headerlink" href="#step-4-add-the-adxl345-and-set-its-interrupt" title="Link to this heading"></a></h3>
 <p>The name <code class="docutils literal notranslate"><span class="pre">adxl345&#64;1d</span></code> sets <code class="docutils literal notranslate"><span class="pre">reg</span></code> to <code class="docutils literal notranslate"><span class="pre">0x1d</span></code>:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ analog-attach add adi,adxl345 --parent i2c_arm --name adxl345@1d --label accel
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ analog-attach add adi,adxl345 --parent i2c_arm --name adxl345@1d --label accel --quiet
 Added adxl345@1d (label: accel) to /home/user/work/rpi4-adxl345/overlay.dtso
 Missing required: interrupt-parent, interrupts
 Set them with: update accel &lt;property&gt; &lt;value&gt;
 </pre></div>
 </div>
 <p>On a terminal, without <code class="docutils literal notranslate"><span class="pre">--quiet</span></code>, <code class="docutils literal notranslate"><span class="pre">add</span></code> asks for the two missing
-properties instead. The interrupt is GPIO 27, so its controller is <code class="docutils literal notranslate"><span class="pre">gpio</span></code>:</p>
+properties instead, and also sets <code class="docutils literal notranslate"><span class="pre">reg</span></code> from the binding’s example
+(<code class="docutils literal notranslate"><span class="pre">Set</span> <span class="pre">reg</span> <span class="pre">=</span> <span class="pre">&lt;0x2a&gt;</span> <span class="pre">(from</span> <span class="pre">example</span> <span class="pre">1);</span> <span class="pre">renamed</span> <span class="pre">to</span> <span class="pre">adxl345&#64;2a</span></code>). If that
+happens, set the Click’s address again with <code class="docutils literal notranslate"><span class="pre">analog-attach</span> <span class="pre">update</span> <span class="pre">accel</span> <span class="pre">reg</span>
+<span class="pre">0x1d</span></code>: the node’s name follows. The interrupt is GPIO 27, so its controller is
+<code class="docutils literal notranslate"><span class="pre">gpio</span></code>:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ analog-attach list value accel interrupt-parent
 gpio gpio — interrupt controller, #interrupt-cells = &lt;2&gt;; the node's own
 gicv2        gicv2 — interrupt controller, #interrupt-cells = &lt;3&gt;

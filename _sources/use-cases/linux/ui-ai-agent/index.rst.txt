@@ -40,7 +40,7 @@ What you need
        MRAM), ``picocom``, Scopy, and an AI coding agent for the Assistant
        (Claude Code here)
    * - Software versions
-     - Analog Attach 0.2.0, Linux ``APSS-v2.3.0`` (Alif), Scopy 2.2.1
+     - Analog Attach 0.2.0-ga, Linux ``APSS-v2.3.0`` (Alif), Scopy 2.2.1
 
 Walkthrough video
 -----------------
@@ -48,6 +48,15 @@ Walkthrough video
 .. video:: https://github.com/analogdevicesinc/analog-attach/raw/doc_resources/resources/aa-v0.2.0-alif-ad5593r-gui-ai.mp4
 
    ADAC Click (AD5593R) on the Alif DK-E8: GUI, Assistant, flashing and Scopy
+
+The same steps on a Raspberry Pi 4, with the Click on a mikroBUS shield (the
+Pi's I2C1, ``i2c_arm``): the base devicetree is the Pi's
+``bcm2711-rpi-4-b.dts``, the output an overlay, and Deploy copies it to the Pi
+and reboots it.
+
+.. video:: https://github.com/analogdevicesinc/analog-attach/raw/doc_resources/resources/aa-v0.2.0-ga-rpi4-ad5593r-gui-ai.mp4
+
+   ADAC Click (AD5593R) on a Raspberry Pi 4: GUI, Assistant, deploy and Scopy
 
 Steps
 -----

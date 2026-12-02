@@ -10,7 +10,7 @@ support it builds a full devicetree instead. An AI agent can drive it too:
 it ships a skill for AI coding agents, and the GUI has an Assistant.
 
 Analog Attach is distributed as an npm package attached to each release on
-`GitHub <https://github.com/analogdevicesinc/analog-attach/releases#release-v0.2.0>`__.
+`GitHub <https://github.com/analogdevicesinc/analog-attach/releases/tag/v0.2.0-ga>`__.
 The source code is available at :git-analog-attach:`/`.
 
 .. toctree::
