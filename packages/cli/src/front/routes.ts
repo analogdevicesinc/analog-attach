@@ -579,7 +579,8 @@ export function build_application(routes: readonly Route[], front: FrontEnd): Ap
 	}
 	return buildApplication(route_map(root, undefined, front), {
 		name: front.program,
-		versionInfo: { currentVersion: front.version },
+		// GRM-015: printed as a release tag, v<package version> (v0.2.0-ga).
+		versionInfo: { currentVersion: `v${front.version}` },
 		scanner: { caseStyle: "original", allowArgumentEscapeSequence: true },
 		documentation: { disableAnsiColor: front.streams.stdout.isTTY !== true },
 	});

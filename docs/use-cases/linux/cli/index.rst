@@ -44,8 +44,20 @@ What you need
        ``ssh``, ``scp`` and ``sshpass`` for the deploy, and the libiio tools
        (``iio_info``) to read the part
    * - Software versions
-     - Analog Attach 0.2.0; the ADI Linux tree (``analogdevicesinc/linux``,
+     - Analog Attach 0.2.0-ga; the ADI Linux tree (``analogdevicesinc/linux``,
        its Raspberry Pi branch) in ``~/linux``
+
+Walkthrough video
+-----------------
+
+.. video:: https://github.com/analogdevicesinc/analog-attach/raw/doc_resources/resources/aa-v0.2.0-ga-rpi4-adxl345-cli.mp4
+
+   Accel Click (ADXL345) on a Raspberry Pi 4, from the terminal only
+
+The video uses a mikroBUS shield on the Pi, wired to the same pins as the table
+above, and the guided setup (``analog-attach`` with no arguments) in place of
+the ``config`` commands of step 2. Its ``interrupts`` is GPIO 17; with this
+wiring the interrupt is GPIO 27, as in step 4.
 
 Steps
 -----
@@ -116,13 +128,17 @@ The name ``adxl345@1d`` sets ``reg`` to ``0x1d``:
 
 .. code-block:: text
 
-   $ analog-attach add adi,adxl345 --parent i2c_arm --name adxl345@1d --label accel
+   $ analog-attach add adi,adxl345 --parent i2c_arm --name adxl345@1d --label accel --quiet
    Added adxl345@1d (label: accel) to /home/user/work/rpi4-adxl345/overlay.dtso
    Missing required: interrupt-parent, interrupts
    Set them with: update accel <property> <value>
 
 On a terminal, without ``--quiet``, ``add`` asks for the two missing
-properties instead. The interrupt is GPIO 27, so its controller is ``gpio``:
+properties instead, and also sets ``reg`` from the binding's example
+(``Set reg = <0x2a> (from example 1); renamed to adxl345@2a``). If that
+happens, set the Click's address again with ``analog-attach update accel reg
+0x1d``: the node's name follows. The interrupt is GPIO 27, so its controller is
+``gpio``:
 
 .. code-block:: text
 

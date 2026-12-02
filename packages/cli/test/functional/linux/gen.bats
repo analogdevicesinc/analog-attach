@@ -601,13 +601,13 @@ checksum() {
 # Description: --version prints the version of the CLI package.
 # Steps:
 #   1. Run --version.
-#   2. Check it succeeds and prints a version number equal to the one in package.json.
+#   2. Check it succeeds and prints v and the version in package.json (v0.2.0-ga).
 # bats test_tags=req:GEN-11, id:L0148
 @test "--version prints the version" {
 	run aa --version
 	assert_success
-	assert_output --regexp '^[0-9]+\.[0-9]+\.[0-9]+'
-	[ "$output" = "$(jq -r .version "$CLI_DIR/package.json")" ]
+	assert_output --regexp '^v[0-9]+\.[0-9]+\.[0-9]+'
+	[ "$output" = "v$(jq -r .version "$CLI_DIR/package.json")" ]
 }
 
 # --- GEN-12, GEN-13: explaining ----------------------------------------------------------

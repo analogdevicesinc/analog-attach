@@ -105,7 +105,7 @@ print that command's help on standard output and do nothing else, in both
 modes.
 
 **GRM-015** When the first element is `--version` or `-v`, the CLI shall
-print the version (`0.2.0`) on standard output and do nothing else, in both
+print the version (`v0.2.0-ga`) on standard output and do nothing else, in both
 modes, whatever follows. After a command, `--version` is an unknown flag and
 `-v` an unknown short flag (GRM-004).
 

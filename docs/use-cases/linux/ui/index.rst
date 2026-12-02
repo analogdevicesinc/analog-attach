@@ -44,7 +44,7 @@ What you need
        a web browser, ``ssh``, ``scp`` and ``sshpass`` for the deploy, and the
        libiio tools (``iio_info``) to read the part
    * - Software versions
-     - Analog Attach 0.2.0; the ADI Linux tree (``analogdevicesinc/linux``,
+     - Analog Attach 0.2.0-ga; the ADI Linux tree (``analogdevicesinc/linux``,
        its Raspberry Pi branch) in ``~/linux``
 
 Steps

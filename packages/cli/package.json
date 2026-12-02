@@ -4,7 +4,7 @@
   "description": "Configure Linux device tree overlays and no-OS projects for peripherals",
   "license": "Apache-2.0",
   "type": "module",
-  "version": "0.2.0",
+  "version": "0.2.0-ga",
   "files": [
     "dist",
     "!dist/test-server.js",

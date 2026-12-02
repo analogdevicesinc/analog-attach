@@ -52,13 +52,13 @@ Getting the package
 Analog Attach is **not** published to the npm registry. The npm package is
 attached to each GitHub release.
 
-1. Open the `v0.2.0 release <https://github.com/analogdevicesinc/analog-attach/releases#release-v0.2.0>`__.
-2. Download ``analog-attach-cli-0.2.0.tgz`` from the *Assets* section.
+1. Open the `v0.2.0-ga release <https://github.com/analogdevicesinc/analog-attach/releases/tag/v0.2.0-ga>`__.
+2. Download ``analog-attach-cli-0.2.0-ga.tgz`` from the *Assets* section.
 3. Install it with npm:
 
    .. code-block:: bash
 
-      npm install -g ./analog-attach-cli-0.2.0.tgz
+      npm install -g ./analog-attach-cli-0.2.0-ga.tgz
 
 This puts the ``analog-attach`` command on your ``PATH``.
 
@@ -71,7 +71,7 @@ folder on your ``PATH``:
 
    npm config set prefix ~/.local
    export PATH="$HOME/.local/bin:$PATH"      # add this line to ~/.bashrc too
-   npm install -g ./analog-attach-cli-0.2.0.tgz
+   npm install -g ./analog-attach-cli-0.2.0-ga.tgz
 
 Verify the installation
 -----------------------
@@ -79,7 +79,7 @@ Verify the installation
 .. code-block:: text
 
    $ analog-attach --version
-   0.2.0
+   v0.2.0-ga
 
 ``analog-attach --help`` lists the commands. To check the tools as well, run
 ``analog-attach`` with no arguments in a new folder: the guided setup asks for
